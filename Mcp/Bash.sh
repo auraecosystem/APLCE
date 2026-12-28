@@ -1,3 +1,31 @@
+uv run python -c '
+import asyncio, json, subprocess, sys, tempfile
+from pathlib import Path
+from cli_bridge_mcp import AuditLog
+
+async def main() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        log_path = Path(td) / "audit.jsonl"
+        log = AuditLog(log_path)
+        await log.record({"kind": "tool", "tool": "git", "rc": 0})
+        await log.record({"kind": "resource", "path": "a.txt", "bytes": 12})
+
+        ok = subprocess.run(["python", "verify_audit_log.py", str(log_path), "--json"], capture_output=True, text=True, check=True)
+        assert json.loads(ok.stdout)["ok"] is True
+
+        # Tamper with line 1 payload
+        lines = log_path.read_text(encoding="utf-8").splitlines()
+        obj = json.loads(lines[0])
+        obj["rc"] = 1
+        lines[0] = json.dumps(obj)
+        log_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+        tampered = subprocess.run(["python", "verify_audit_log.py", str(log_path)], capture_output=True, text=True)
+        assert tampered.returncode == 1 and "E_HASH_MISMATCH" in tampered.stderr
+        print("PASS")
+
+asyncio.run(main())
+'
 # All features with file-based allowlist
 fastly-mcp --http --sanitize --encrypt-tokens --allowed-commands-file custom.txt
 
