@@ -1,0 +1,33 @@
+name: APLCE Mathematics Conformance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "conformance/**"
+      - "tools/validate_math_conformance.py"
+      - ".github/workflows/aplce-math-conformance.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "conformance/**"
+      - "tools/validate_math_conformance.py"
+      - ".github/workflows/aplce-math-conformance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-specification:
+    name: Validate conformance specification structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate suite structure and inventory
+        run: python tools/validate_math_conformance.py --suite conformance/math_v4.scm
