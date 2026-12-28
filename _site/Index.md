@@ -115,7 +115,6 @@ APLCE
 ├── assignments/
 ├── exams/
 └── web/
-
 ```
 ```mermaid
 mindmap
@@ -136,11 +135,8 @@ mindmap
       Objective-J
       Web4
 ```
----
-
 # 🎓 Official Compiler Engineering Curriculum
-```Md
-```
+
 # APLCE Curriculum — 3D Animated Roadmap
 ```mermaid
 %%{init:{
@@ -259,9 +255,8 @@ flowchart TB
 - WebAssembly
 - Native Code Generation
 - Virtual Machines
-```
----
-```
+
+
 # ⚙ Compiler Engineering Pipeline
 
 ```mermaid
@@ -729,7 +724,7 @@ Capabilities
 
 # ⚡ GitHub Actions
 
-```text
+```Md
 .github/workflows/
 
 compiler-test.yml
@@ -817,17 +812,15 @@ We welcome contributions in:
 
 See `CONTRIBUTING.md`.
 
----
 
-# 📜 License
 
-Aura Ecosystem Open Source License.
+> # 📜 License
 
----
+Aura Ecosystem Open Source License 
 
 <p align="center">
 
-## 🌌 Design • Build • Parse • Compile
+# 🌌 Design • Build • Parse • Compile
 
 APLCE is the compiler engineering foundation of the **Aura Ecosystem**.
 
@@ -1186,61 +1179,4 @@ Timeline / Gantt / Mindmaps	30+
 Language Encyclopedia Sections	250+ language entries
 Total README Size	3,000–5,000 lines of Markdown
 
->>This would make auraecosystem/APLCE a visually rich GitHub repository similar in scale to major flagship open-source projects, while remaining fully renderable on GitHub using Markdown, Mermaid, SVG assets, and GitHub-supported HTML.
->>
-8
-
-5
-
-6
-
-5
-
-6
-
-5
-
-6
-
-8
-
-7
-
-4
-
-5
-
-5
-
-6
-
-5
-
-8
-
-5
-
-6
-
-5
-
-6
-
-5
-
-6
-
-8
-
-7
-
-4
-
-5
-
-5
-
-6
-
-5
-</p>
+>> This would make auraecosystem/APLCE a visually rich GitHub repository similar in scale to major flagship open-source projects, while remaining fully renderable on GitHub using Markdown, Mermaid, SVG assets, and GitHub-supported HTML.
