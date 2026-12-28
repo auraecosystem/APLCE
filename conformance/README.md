@@ -8,66 +8,69 @@
 ## Status and scope
 
 Version 4.0.0 is the canonical, implementation-independent mathematics and
-functional-runtime test specification. It does not delete or rewrite historical
-artifacts: math_v3.scm and the v3.0.0 suite under Apl/ remain available.
+functional-runtime test specification. Historical v3 artifacts remain available.
 
 The repository does not currently expose a confirmed LMLM/Scheme executable
-or a documented command that evaluates this test dialect. The included GitHub
-Actions check therefore validates source structure, metadata, balanced
-delimiters, and the named test inventory. **It does not claim that the runtime
-passes these tests.** Runtime execution becomes a separate CI job when a
-supported runner/adapter and invocation contract are committed.
+or a documented command that evaluates this test dialect. GitHub Actions
+therefore validates source structure, metadata, balanced delimiters, and the
+named test inventory. It does not claim that the runtime passes these tests.
+Runtime execution requires a supported runner/adapter and invocation contract.
 
 ## Normative semantics
 
-An implementation claiming conformance must document and satisfy these
-contracts:
-
-- / performs numeric division; integer-only truncating division is div.
-  div truncates toward zero (div(-9, 2) = -4).
-- = compares numeric values across supported numeric representations;
-  equal? compares compound structures recursively.
+- / performs numeric division; div truncates toward zero.
+- = compares supported numeric values; equal? compares compound structures.
 - approx= uses |a-b| <= EPSILON * max(1, |a|, |b|).
-- Trigonometric functions consume radians.
-- round resolves exact half-way values away from zero.
-- solve-linear(a,b) solves a*x = b; a zero coefficient must raise the
-  documented domain/indeterminate-equation condition.
-- Polynomial coefficient lists are ordered highest-degree first.
-  poly-integral uses zero as its integration constant.
-- sample-variance divides by n-1; population-variance divides by n.
-  sample-stddev is the square root of sample variance.
-- Graph fixtures are deterministic adjacency lists. BFS/DFS preserve adjacency
-  order; Dijkstra returns a minimum-cost path for nonnegative edge weights.
-- Randomized property tests require a reproducible seed mechanism in the
-  runtime adapter before they can be a release gate.
+- Trigonometric functions consume radians; round resolves half-way values away
+  from zero.
+- Polynomial coefficients are highest-degree first; polynomial integration
+  uses zero as its integration constant.
+- Sample variance divides by n-1; population variance divides by n.
+- Graph traversal preserves fixture adjacency order; Dijkstra uses nonnegative
+  edge weights.
+- Randomized property tests require a reproducible seed mechanism before
+  becoming a release gate.
 
 ## Deliberate exclusions
 
-- Benchmarks are reports, not pass/fail tests. Store runtime, compiler,
-  hardware, warm-up, iteration, and measurement metadata; avoid unstable
-  wall-clock thresholds in conformance.
-- P vs NP is not a runtime boolean. Tests may verify a proposed SAT/TSP
-  certificate, but must not assert P = NP or P != NP.
-- AES is excluded until the runtime specifies an authenticated mode, nonce
-  requirements, key handling, and published known-answer vectors. A simple
-  encrypt/decrypt round trip is not a security proof.
-- SHA-256 uses the complete known digest for UTF-8 hello.
-- Cryptographic tests are correctness checks, not a security certification.
+- Benchmarks are reports, not pass/fail tests.
+- P vs NP is not a runtime boolean. The separate complexity theory suite
+  records P subset NP as established, while both P = NP and P != NP evaluate
+  to UNKNOWN. SAT tests verify supplied assignments; they do not claim to find
+  satisfying assignments or resolve P vs NP.
+- AES is excluded until authenticated mode, nonce, key handling, and published
+  known-answer vector contracts are specified.
+- Cryptographic correctness tests are not a security certification.
+
+## Complexity theory suite
+
+**Specification:** APLCE-STD-COMPLEXITY  
+**Version:** 1.0.0  
+**Suite:** [complexity_theory_v1.scm](./complexity_theory_v1.scm)
+
+The suite defines three-valued semantic results: TRUE (established), FALSE
+(refuted), and UNKNOWN (neither truth value established). It uses
+class-subset?, class-equal?, and class-separate? so complexity-class inclusion
+is not confused with ordinary finite-set inclusion. SAT verification checks a
+concrete formula against a supplied assignment in polynomial time in the
+encoded formula size.
 
 ## Test inventory
 
-The suite covers numeric equality, arithmetic, powers and roots, rounding,
-algebra, trigonometry, calculus, number theory, probability, statistics,
-linear algebra, complex numbers, sets, graphs, functional programming, types
-and destructuring, recursion, lazy sequences, pattern matching, continuations,
-randomized properties, exceptions, and cryptography.
+The mathematics suite covers arithmetic, algebra, trigonometry, calculus,
+number theory, probability, statistics, linear algebra, complex numbers,
+sets, graphs, functional programming, types, recursion, lazy sequences,
+pattern matching, continuations, randomized properties, exceptions, and
+cryptography.
 
-The structural validator prints the exact number of groups and named cases.
-No unverified “250+ tests” claim is made.
+The complexity suite covers three-valued semantics, class relations, and SAT
+certificate verification. Validators report exact group and case counts.
+Neither structural validation nor SAT certificate checking proves P = NP or
+P != NP.
 
 ## CI contract
 
 .github/workflows/aplce-math-conformance.yml runs
-tools/validate_math_conformance.py on pushes and pull requests targeting main.
-The validator is intentionally a source-integrity check, not an interpreter.
-A future runtime adapter should add a distinct job and retain this check.
+tools/validate_math_conformance.py against both specifications on pushes and
+pull requests targeting main. The validator checks source integrity, not an
+interpreter. A future runtime adapter should add a distinct execution job.
