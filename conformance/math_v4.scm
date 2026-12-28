@@ -328,7 +328,7 @@
       (verify keys (sign keys "Aura") "Aura"))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; END OF EXECUTABLE CONFORMANCE SPECIFICATION
+;; END OF MATHEMATICS & FUNCTIONAL CONFORMANCE SPECIFICATION
 ;;
 ;; Benchmarks are reports, not pass/fail tests; avoid unstable wall-clock gates.
 ;; P vs NP is a mathematical open problem, not a runtime boolean test.
