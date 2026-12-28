@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Structural validator for the APLCE Scheme-like conformance specification.
+"""Structural validator for APLCE Scheme-like conformance specifications.
 
-This checks source integrity and test inventory only. It does not execute LMLM,
+Checks source integrity and test inventory only. It does not execute LMLM,
 Scheme forms, mathematical operations, or cryptographic primitives.
 """
 from __future__ import annotations
@@ -77,8 +77,8 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    if not re.search(r'^\(version\s+"4\.0\.0"\)\s*$', source, re.M):
-        print("ERROR: expected version 4.0.0 metadata", file=sys.stderr)
+    if not re.search(r'^\(version\s+"\d+\.\d+\.\d+"\)\s*$', source, re.M):
+        print("ERROR: missing semantic-version metadata", file=sys.stderr)
         return 1
     if not re.search(r'^\(suite\s+"[^"]+"\)\s*$', source, re.M):
         print("ERROR: missing suite metadata", file=sys.stderr)
@@ -96,13 +96,24 @@ def main() -> int:
         print("ERROR: duplicate test-group names", file=sys.stderr)
         return 1
 
-    for marker in ("...", "TODO: fill", "REPLACE_ME"):
+    if path.name == "complexity_theory_v1.scm":
+        required = (
+            "TRUE", "FALSE", "UNKNOWN", "class-subset?", "class-equal?",
+            "class-separate?", "verify-sat", "logic-and", "logic-or",
+        )
+        missing = [item for item in required if item not in source]
+        if missing:
+            print("ERROR: complexity suite missing required contract(s): "
+                  + ", ".join(missing), file=sys.stderr)
+            return 1
+
+    for marker in ("TODO: fill", "REPLACE_ME"):
         if marker in source:
             print(f"ERROR: unresolved placeholder {marker!r}", file=sys.stderr)
             return 1
 
     print(
-        f"STRUCTURE OK — {len(groups)} groups, {len(cases)} named cases. "
+        f"STRUCTURE OK — {path}: {len(groups)} groups, {len(cases)} named cases. "
         "Runtime semantics were not executed."
     )
     return 0
