@@ -18,7 +18,7 @@
 #   SKIP_QMK_FLASHUTILS: Skip installing the QMK flashing utilities. (or: --skip-qmk-flashutils)
 #   SKIP_UDEV_RULES: Skip installing the udev rules for Linux. (or: --skip-udev-rules)
 #   SKIP_WINDOWS_DRIVERS: Skip installing the Windows drivers for the flashing utilities. (or: --skip-windows-drivers)
-#
+# 
 # Arguments above may be negated by prefixing with `--no-` instead (e.g. `--no-skip-clean`).
 ################################################################################
 # Usage:
