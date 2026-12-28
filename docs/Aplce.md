@@ -14,7 +14,7 @@ The upgraded version adds:
 * Continuations, macros, and recursion tests.
 
 Upgraded Test Framework (LMLM/APLCE Edition)
-
+```apl
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; APLCE / LMLM Mathematical + Functional Standard Test Suite v2.0 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -366,7 +366,7 @@ P vs NP (Complexity)
     (verify-tour graph tour))
   ("P != NP"
     (unknown? 'P!=NP)))
-
+```
 New features added in v2.0 🚀
 
 Feature	Purpose
@@ -390,7 +390,7 @@ For APLCE / LMLM, the best approach is to merge everything into one complete sta
 Below is a unified version that combines your original tests with the upgraded mathematical, functional, statistical, calculus, algebra, and runtime features into one coherent test suite.
 
 APLCE / LMLM Unified Mathematics & Functional Test Suite v3.0
-
+```apl
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; APLCE / LMLM Standard Mathematics & Functional Test Suite
 ;; Version : 3.0.0
@@ -874,6 +874,7 @@ APLCE / LMLM Unified Mathematics & Functional Test Suite v3.0
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; END OF STANDARD TEST SUITE
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+```
 (summary
   :tests 250+
   :modules '(mathematics algebra calculus trigonometry probability
