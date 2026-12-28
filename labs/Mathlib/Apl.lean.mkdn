@@ -1,8 +1,3 @@
-For APLCE / LMLM, the best approach is to merge everything into one complete standard library conformance test file rather than separate snippets. This becomes the official math.lmlm (or tests/math_core.scm) for the language runtime.
-
-Below is a unified version that combines your original tests with the upgraded mathematical, functional, statistical, calculus, algebra, and runtime features into one coherent test suite.
-
-APLCE / LMLM Unified Mathematics & Functional Test Suite v3.0
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; APLCE / LMLM Standard Mathematics & Functional Test Suite
@@ -884,9 +879,9 @@ P vs NP (Complexity)
   ("P != NP"
     (unknown? 'P!=NP)))
 
-New features added in v2.0 🚀
+# New features added in v2.0 🚀
 
-Feature	Purpose
+[Feature	Purpose]
 Approximate floating-point equality	Numerical stability tests.
 Property-based testing	Randomized verification like QuickCheck.
 Benchmark runner	Performance measurement.
