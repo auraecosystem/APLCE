@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fastly": {
+      "command": "bunx",
+      "args": ["-p", "@fastly/mcp", "fastly-mcp"],
+      "env": {
+        "FASTLY_API_TOKEN": "your-token-here"
+      }
+    }
+  }
+}
