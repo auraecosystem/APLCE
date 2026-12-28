@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0.0",
+  "title": "APLCE Universal Language & Format Registry",
+  "description": "Source-aware catalog of programming languages, grammars, query languages, modeling formats, intermediate representations, and Aura project languages.",
+  "policy": {
+    "extensions_are_not_unique": true,
+    "ambiguous_extensions_require_notes": true,
+    "status_values": [
+      "verified",
+      "provisional",
+      "project-defined",
+      "format"
+    ],
+    "catalog_entry_does_not_imply_implementation": true
+  },
+  "entries": [
+    {
+      "id": "antlr4",
+      "name": "ANTLR 4 Grammar",
+      "category": "grammar-specification",
+      "extensions": [
+        ".g4"
+      ],
+      "status": "verified",
+      "notes": "ANTLR v4 lexer/parser grammar."
+    },
+    {
+      "id": "antlr3",
+      "name": "ANTLR 3 Grammar",
+      "category": "grammar-specification",
+      "extensions": [
+        ".g"
+      ],
+      "status": "verified",
+      "notes": "ANTLR v3 grammar; suffix is not unique."
+    },
+    {
+      "id": "yacc-bison",
+      "name": "Yacc/Bison",
+      "category": "grammar-specification",
+      "extensions": [
+        ".y"
+      ],
+      "status": "verified",
+      "notes": "Parser grammar; commonly paired with Lex/Flex."
+    },
+    {
+      "id": "lex-flex",
+      "name": "Lex/Flex",
+      "category": "lexer-specification",
+      "extensions": [
+        ".l"
+      ],
+      "status": "verified",
+      "notes": "Lexer specification."
+    },
+    {
+      "id": "peg",
+      "name": "Parsing Expression Grammar",
+      "category": "grammar-specification",
+      "extensions": [
+        ".peg"
+      ],
+      "status": "verified",
+      "notes": "Implementation-specific suffix."
+    },
+    {
+      "id": "bnf",
+      "name": "BNF",
+      "category": "grammar-notation",
+      "extensions": [
+        ".bnf"
+      ],
+      "status": "verified",
+      "notes": "Grammar notation."
+    },
+    {
+      "id": "ebnf",
+      "name": "EBNF",
+      "category": "grammar-notation",
+      "extensions": [
+        ".ebnf"
+      ],
+      "status": "verified",
+      "notes": "Extended grammar notation."
+    },
+    {
+      "id": "tree-sitter",
+      "name": "Tree-sitter Grammar",
+      "category": "grammar-specification",
+      "extensions": [
+        "grammar.js"
+      ],
+      "status": "verified",
+      "notes": "JavaScript grammar definition."
+    },
+    {
+      "id": "jsoniq",
+      "name": "JSONiq",
+      "category": "query-language",
+      "extensions": [
+        ".jsoniq"
+      ],
+      "status": "verified",
+      "notes": "JSON query and transformation language."
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "category": "query-language",
+      "extensions": [
+        ".jq"
+      ],
+      "status": "verified",
+      "notes": "JSON transformation language."
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "query-language",
+      "extensions": [
+        ".sql"
+      ],
+      "status": "verified",
+      "notes": "Relational query language; dialects differ."
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "category": "query-language",
+      "extensions": [
+        ".graphql",
+        ".gql"
+      ],
+      "status": "verified",
+      "notes": "API query and schema language."
+    },
+    {
+      "id": "sparql",
+      "name": "SPARQL",
+      "category": "query-language",
+      "extensions": [
+        ".sparql",
+        ".rq"
+      ],
+      "status": "verified",
+      "notes": "RDF graph query language."
+    },
+    {
+      "id": "xquery",
+      "name": "XQuery",
+      "category": "query-language",
+      "extensions": [
+        ".xq",
+        ".xquery"
+      ],
+      "status": "verified",
+      "notes": "XML query language."
+    },
+    {
+      "id": "xpath",
+      "name": "XPath",
+      "category": "query-language",
+      "extensions": [
+        ".xpath"
+      ],
+      "status": "provisional",
+      "notes": "Standalone suffix is not universal."
+    },
+    {
+      "id": "xtend",
+      "name": "Xtend",
+      "category": "programming-language",
+      "extensions": [
+        ".xtend"
+      ],
+      "status": "verified",
+      "notes": "JVM language in Eclipse Xtext ecosystem."
+    },
+    {
+      "id": "dotnet-il",
+      "name": "Common Intermediate Language / MSIL",
+      "category": "intermediate-representation",
+      "extensions": [
+        ".il"
+      ],
+      "status": "verified",
+      "notes": "Textual IL in relevant tools; other uses exist."
+    },
+    {
+      "id": "llvm-ir",
+      "name": "LLVM IR",
+      "category": "intermediate-representation",
+      "extensions": [
+        ".ll",
+        ".bc"
+      ],
+      "status": "verified",
+      "notes": "Textual IR and bitcode."
+    },
+    {
+      "id": "wasm-text",
+      "name": "WebAssembly Text",
+      "category": "intermediate-representation",
+      "extensions": [
+        ".wat"
+      ],
+      "status": "verified",
+      "notes": "Human-readable WebAssembly."
+    },
+    {
+      "id": "wasm-binary",
+      "name": "WebAssembly Binary",
+      "category": "intermediate-representation",
+      "extensions": [
+        ".wasm"
+      ],
+      "status": "verified",
+      "notes": "Binary WebAssembly module."
+    },
+    {
+      "id": "d-language",
+      "name": "D",
+      "category": "programming-language",
+      "extensions": [
+        ".d"
+      ],
+      "status": "verified",
+      "notes": "D source; suffix is not unique."
+    },
+    {
+      "id": "objective-cpp",
+      "name": "Objective-C++",
+      "category": "programming-language",
+      "extensions": [
+        ".mm"
+      ],
+      "status": "verified",
+      "notes": "Objective-C++ source."
+    },
+    {
+      "id": "metamodel-mm",
+      "name": "MM metamodel (unresolved)",
+      "category": "modeling-format",
+      "extensions": [
+        ".mm"
+      ],
+      "status": "provisional",
+      "notes": "Ambiguous; exact tool/specification required."
+    },
+    {
+      "id": "natural-language-nl",
+      "name": "Natural-language spec (unresolved)",
+      "category": "ai-language-format",
+      "extensions": [
+        ".nl"
+      ],
+      "status": "provisional",
+      "notes": "No unique standard meaning inferred."
+    },
+    {
+      "id": "clt-custom",
+      "name": "CLT (unresolved project reference)",
+      "category": "project-defined-format",
+      "extensions": [
+        ".clt"
+      ],
+      "status": "provisional",
+      "notes": "Do not invent expansion; source/sample required."
+    },
+    {
+      "id": "ecore",
+      "name": "Ecore",
+      "category": "metamodeling-language",
+      "extensions": [
+        ".ecore"
+      ],
+      "status": "verified",
+      "notes": "Eclipse Modeling Framework metamodel."
+    },
+    {
+      "id": "xmi",
+      "name": "XMI",
+      "category": "modeling-format",
+      "extensions": [
+        ".xmi"
+      ],
+      "status": "verified",
+      "notes": "Model interchange serialization."
+    },
+    {
+      "id": "uml",
+      "name": "UML",
+      "category": "modeling-language",
+      "extensions": [
+        ".uml"
+      ],
+      "status": "provisional",
+      "notes": "Tool-dependent serialization."
+    },
+    {
+      "id": "generic-dsl",
+      "name": "Domain-Specific Language",
+      "category": "dsl",
+      "extensions": [
+        ".dsl"
+      ],
+      "status": "provisional",
+      "notes": "Generic suffix shared by many DSLs."
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "category": "programming-language",
+      "extensions": [
+        ".scm",
+        ".ss"
+      ],
+      "status": "verified",
+      "notes": "Implementation-dependent suffixes."
+    },
+    {
+      "id": "lmlm",
+      "name": "LMLM / Aura Scheme Runtime",
+      "category": "aura-language",
+      "extensions": [
+        ".lmlm"
+      ],
+      "status": "project-defined",
+      "notes": "Aura project entry; grammar/runtime evidence needed."
+    },
+    {
+      "id": "qlang",
+      "name": "Q-Lang",
+      "category": "aura-language",
+      "extensions": [
+        ".q"
+      ],
+      "status": "project-defined",
+      "notes": "Aura project entry; verify source grammar."
+    },
+    {
+      "id": "web4-dsl",
+      "name": "Web4 DSL",
+      "category": "aura-dsl",
+      "extensions": [
+        ".web4"
+      ],
+      "status": "project-defined",
+      "notes": "Project-defined DSL."
+    },
+    {
+      "id": "xlsl",
+      "name": "XLSL",
+      "category": "aura-language",
+      "extensions": [
+        ".xlsl"
+      ],
+      "status": "project-defined",
+      "notes": "Distinguish language syntax from workbook container."
+    },
+    {
+      "id": "aura",
+      "name": "AURA Language",
+      "category": "aura-language",
+      "extensions": [
+        ".aura"
+      ],
+      "status": "project-defined",
+      "notes": "Aura language; source grammar evidence needed."
+    }
+  ]
+}
