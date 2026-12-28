@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 jobs:
-  validate-specification:
+  validate-specifications:
     name: Validate conformance specification structure
     runs-on: ubuntu-latest
     steps:
@@ -29,5 +29,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate suite structure and inventory
+      - name: Validate mathematics and functional suite
         run: python tools/validate_math_conformance.py --suite conformance/math_v4.scm
+      - name: Validate complexity theory suite
+        run: python tools/validate_math_conformance.py --suite conformance/complexity_theory_v1.scm
